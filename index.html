@@ -139,6 +139,10 @@
         aspect-ratio: 192 / 248;
         object-fit: cover;
         cursor: pointer;
+        /* A trava de cópia desliga eventos de ponteiro em todas as img;
+           o retrato precisa deles para o hover e o toque do efeito. */
+        pointer-events: auto;
+        -webkit-touch-callout: none;
         transition: border-width .45s ease;
         /* Igual ao Canva: a camada lilás de trás não fica perfeitamente
            centralizada — aparece mais no topo e na direita, e menos
