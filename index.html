@@ -138,6 +138,8 @@
         height: auto;
         aspect-ratio: 192 / 248;
         object-fit: cover;
+        cursor: pointer;
+        transition: border-width .45s ease;
         /* Igual ao Canva: a camada lilás de trás não fica perfeitamente
            centralizada — aparece mais no topo e na direita, e menos
            na esquerda e embaixo, como se a foto estivesse deslocada
@@ -149,6 +151,26 @@
           clamp(8px, 0.74vw, 11px)
           clamp(4px, 0.39vw, 6px)
           clamp(3px, 0.3vw, 4.5px);
+      }
+      /* Efeito "a moldura lilás se move": no hover (ou com a classe
+         frame-moved, ligada pelo toque no celular) as larguras da borda
+         trocam de lado — a camada lilás passa para baixo e para a
+         esquerda, como se a foto deslizasse sobre ela. */
+      @media (hover: hover) {
+        .portrait img:hover {
+          border-width:
+            clamp(4px, 0.39vw, 6px)
+            clamp(3px, 0.3vw, 4.5px)
+            clamp(10px, 0.87vw, 13px)
+            clamp(8px, 0.74vw, 11px);
+        }
+      }
+      .portrait img.frame-moved {
+        border-width:
+          clamp(4px, 0.39vw, 6px)
+          clamp(3px, 0.3vw, 4.5px)
+          clamp(10px, 0.87vw, 13px)
+          clamp(8px, 0.74vw, 11px);
       }
 
       .title {
@@ -461,6 +483,23 @@
             min(1.13vw, 6.5px)
             min(0.86vw, 5px);
         }
+        /* Moldura lilás se move: mesmos valores trocados de lado. */
+        @media (hover: hover) {
+          .portrait img:hover {
+            border-width:
+              min(1.13vw, 6.5px)
+              min(0.86vw, 5px)
+              min(2.54vw, 14px)
+              min(2.16vw, 12px);
+          }
+        }
+        .portrait img.frame-moved {
+          border-width:
+            min(1.13vw, 6.5px)
+            min(0.86vw, 5px)
+            min(2.54vw, 14px)
+            min(2.16vw, 12px);
+        }
         .title {
           order: 3;
           justify-self: stretch;
@@ -630,6 +669,17 @@
           setTimeout(tick, 1000 - (Date.now() % 1000) + 20);
         }
         tick();
+      })();
+
+      // Efeito da moldura lilás no retrato: no computador o hover move a
+      // moldura para o outro lado (CSS); no celular, tocar na foto liga
+      // e desliga o mesmo efeito, pela classe frame-moved.
+      (function () {
+        var img = document.querySelector(".portrait img");
+        if (!img) return;
+        img.addEventListener("click", function () {
+          img.classList.toggle("frame-moved");
+        });
       })();
 
       // Popup dos quadrados 01–17: o conteúdo abre por cima, sem sair da página.
